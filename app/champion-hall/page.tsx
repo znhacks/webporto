@@ -48,43 +48,8 @@ interface ExhibitGame {
 
 const EXHIBITS: ExhibitGame[] = [
   {
-    id: "lembur",
-    order: "01",
-    title: "Lembur",
-    titleEn: "Lembur",
-    jamAccolade: "MICROJAM 067",
-    jamAccoladeEn: "MICROJAM 067",
-    jamName: "Micro Jam 067: Windows",
-    theme: "Day or Night",
-    engine: "Godot Engine (HTML5)",
-    year: "2026",
-    coverImage: "/Lembur/lembur.png",
-    itchUrl: "https://sabitplay.itch.io/lembur",
-    tagline: "Simulasi horor bertahan hidup di studio larut malam di bawah tenggat waktu render.",
-    taglineEn: "Late-night deadline survival horror simulation inside a darkened creative studio.",
-    lore: "Terdampar di ruang kerja studio yang hening mengejar deadline render fajar. Namun saat kamu fokus menatap layar monitor, siluet tak dikenal di luar jendela mulai mendekat setiap kali perhatianmu teralihkan.",
-    loreEn: "Trapped working late inside a silent creative studio racing to beat a sunrise render deadline. While managing your computer pipeline, unidentified silhouettes outside the dark windows draw closer whenever you look away.",
-    accentColor: "#f59e0b",
-    accentGlow: "rgba(245, 158, 11, 0.10)",
-    borderColor: "rgba(245, 158, 11, 0.3)",
-    mechanics: [
-      { label: "Window Surveillance", desc: "Awasi jendela studio kiri, tengah, dan kanan" },
-      { label: "Blind Defense", desc: "Segera tarik tirai saat bayangan muncul di kaca" },
-      { label: "Render Pipeline", desc: "Kelola progres beban kerja komputer kantor sebelum fajar" },
-    ],
-    mechanicsEn: [
-      { label: "Window Surveillance", desc: "Monitor left, center, and right studio glass panes" },
-      { label: "Blind Defense", desc: "Rapidly pull down window blinds when entities appear" },
-      { label: "Render Pipeline", desc: "Balance computer render tasks before sunrise" },
-    ],
-    characters: [
-      { name: "Jitto", role: "Pengembang Studio", roleEn: "Lead Studio Artist", sprite: "/Lembur/jitto.png" },
-      { name: "Mia", role: "Rekan Lembur", roleEn: "Overtime Colleague", sprite: "/Lembur/mia.png" },
-    ],
-  },
-  {
     id: "bocah-fishing",
-    order: "02",
+    order: "01",
     title: "Bocah Fishing",
     titleEn: "Bocah Fishing",
     jamAccolade: "MICROJAM 065 #1 Ziva, #4 Overall",
@@ -134,7 +99,7 @@ const EXHIBITS: ExhibitGame[] = [
   },
   {
     id: "still-her",
-    order: "03",
+    order: "02",
     title: "Still Her?",
     titleEn: "Still Her?",
     jamAccolade: "MICROJAM 066 #5 Ziva",
@@ -177,7 +142,7 @@ const EXHIBITS: ExhibitGame[] = [
   },
   {
     id: "keepie-uppie",
-    order: "04",
+    order: "03",
     title: "Keepie Uppie",
     titleEn: "Keepie Uppie",
     jamAccolade: "T-LANDER JAM #1",
