@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useMusic } from "../context/MusicContext";
 
 export default function BackgroundMusic({ playOnEnter }: { playOnEnter: boolean }) {
@@ -64,9 +65,11 @@ export default function BackgroundMusic({ playOnEnter }: { playOnEnter: boolean 
               : `Putar Musik (${trackName})`
           }
         >
-          <span className="material-symbols-outlined text-2xl">
-            {isPlaying ? "volume_up" : "volume_off"}
-          </span>
+          {isPlaying ? (
+            <Volume2 className="w-5 h-5" />
+          ) : (
+            <VolumeX className="w-5 h-5" />
+          )}
         </button>
 
         {/* Mobile floating track name tooltip */}

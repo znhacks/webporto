@@ -1,6 +1,16 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import {
+  Briefcase,
+  Camera,
+  Check,
+  Copy,
+  Gamepad2,
+  Mail,
+  Send,
+} from "lucide-react";
+import { toast } from "sonner";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function ContactSection() {
@@ -53,14 +63,29 @@ export default function ContactSection() {
             </p>
 
             <div className="pt-2 space-y-3 font-mono text-xs">
+              <div className="bg-[#0c0c10] p-4 rounded-xl border border-white/[0.08] flex items-center gap-3">
+                <Briefcase className="w-4 h-4 text-zinc-400 shrink-0" />
+                <div>
+                  <span className="text-[10px] text-zinc-400 block uppercase">
+                    LinkedIn
+                  </span>
+                  <a
+                    href="https://www.linkedin.com/in/ordi-kurniawan-2869193bb"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-zinc-300 transition-colors font-bold"
+                  >
+                    linkedin.com/in/ordi-kurniawan-2869193bb
+                  </a>
+                </div>
+              </div>
+
               <div className="bg-[#0c0c10] p-4 rounded-xl border border-white/[0.08] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-zinc-400 text-lg">
-                    photo_camera
-                  </span>
+                  <Camera className="w-4 h-4 text-zinc-400 shrink-0" />
                   <div>
                     <span className="text-[10px] text-zinc-400 block uppercase">
-                      Direct Message
+                      Instagram
                     </span>
                     <a
                       href="https://instagram.com/jxrzero"
@@ -68,16 +93,14 @@ export default function ContactSection() {
                       rel="noopener noreferrer"
                       className="text-white hover:text-zinc-300 transition-colors font-bold"
                     >
-                      instagram.com/jxrzero
+                      @jxrzero
                     </a>
                   </div>
                 </div>
               </div>
 
               <div className="bg-[#0c0c10] p-4 rounded-xl border border-white/[0.08] flex items-center gap-3">
-                <span className="material-symbols-outlined text-zinc-400 text-lg">
-                  sports_esports
-                </span>
+                <Gamepad2 className="w-4 h-4 text-zinc-400 shrink-0" />
                 <div>
                   <span className="text-[10px] text-zinc-400 block uppercase">
                     Sabitplay Studio
@@ -93,21 +116,37 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="bg-[#0c0c10] p-4 rounded-xl border border-white/[0.08] flex items-center gap-3">
-                <span className="material-symbols-outlined text-zinc-400 text-lg">
-                  alternate_email
-                </span>
-                <div>
-                  <span className="text-[10px] text-zinc-400 block uppercase">
-                    Direct Email
-                  </span>
-                  <a
-                    href="mailto:hydrogz7@gmail.com"
-                    className="text-white hover:text-zinc-300 transition-colors font-bold"
-                  >
-                    hydrogz7@gmail.com
-                  </a>
+              <div className="bg-[#0c0c10] p-4 rounded-xl border border-white/[0.08] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-4 h-4 text-zinc-400 shrink-0" />
+                  <div className="min-w-0">
+                    <span className="text-[10px] text-zinc-400 block uppercase">
+                      Direct Email
+                    </span>
+                    <a
+                      href="mailto:hydrogz7@gmail.com"
+                      className="text-white hover:text-zinc-300 transition-colors font-bold truncate block"
+                    >
+                      hydrogz7@gmail.com
+                    </a>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText("hydrogz7@gmail.com");
+                    toast.success(
+                      lang === "en" ? "Email copied" : "Email disalin"
+                    );
+                  }}
+                  className="px-2.5 py-1.5 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-white/25 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  title={lang === "en" ? "Copy email" : "Salin email"}
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span className="text-[10px] uppercase">
+                    {lang === "en" ? "Copy" : "Salin"}
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -117,9 +156,7 @@ export default function ContactSection() {
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
                   <div className="w-12 h-12 rounded-full bg-white/[0.06] text-white border border-white/20 flex items-center justify-center mx-auto shadow-lg">
-                    <span className="material-symbols-outlined text-2xl">
-                      check
-                    </span>
+                    <Check className="w-6 h-6" />
                   </div>
                   <h3 className="font-display text-2xl font-black text-white uppercase tracking-tight">
                     {lang === "en" ? "Message Dispatched" : "Pesan Terkirim"}
@@ -201,9 +238,7 @@ export default function ContactSection() {
                     className="w-full py-3.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-mono text-xs font-bold tracking-tight transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(255,255,255,0.12)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
                   >
                     <span>{lang === "en" ? "Dispatch Message" : "Kirimkan Pesan"}</span>
-                    <span className="material-symbols-outlined text-sm font-bold">
-                      send
-                    </span>
+                    <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>
               )}

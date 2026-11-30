@@ -1,10 +1,41 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Jor-dev",
+  metadataBase: new URL("https://ordikurniawan.is-a.dev"),
+  title: "Ordi Kurniawan — Full-Stack & Game Engineer",
   description:
-    "Portfolio of Ordi (znhacks): Full-Stack Developer specializing in Flutter mobile apps, Next.js web applications, Supabase cloud backends, and Ren'Py / Roblox games.",
+    "Portfolio of Ordi Kurniawan (Jordy): Full-Stack Developer specializing in Flutter mobile apps, Next.js web applications, Supabase cloud backends, and indie game development.",
+  openGraph: {
+    title: "Ordi Kurniawan — Full-Stack & Game Engineer",
+    description:
+      "Portfolio of Ordi Kurniawan (Jordy): Full-Stack Developer specializing in Flutter, Next.js, Supabase, and indie game development.",
+    url: "https://ordikurniawan.is-a.dev",
+    siteName: "Ordi Kurniawan",
+    type: "website",
+  },
   icons: {
     icon: [
       { url: "/icon.png" },
@@ -24,13 +55,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`dark scroll-smooth ${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable}`}
+    >
       <body className="bg-void text-titanium-50 antialiased">
         <SpatialBackground />
         <AppWrapper>

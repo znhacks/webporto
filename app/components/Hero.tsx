@@ -106,7 +106,7 @@ export default function Hero() {
 
             <h1 className={`font-display text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-black tracking-tighter text-titanium-50 leading-[0.9] mb-8 uppercase ${animBase} delay-[400ms]`}>
               <TypewriterText
-                text={lang === "en" ? "Yo, I'm Ordi" : "Yo, Aku Ordi"}
+                text={lang === "en" ? "Hi, I'm Ordi" : "Halo, Saya Ordi"}
                 delay={600}
                 isEntering={isEntering}
                 speed={60}
@@ -116,7 +116,7 @@ export default function Hero() {
             <p className={`text-base sm:text-lg text-titanium-200 max-w-xl font-light leading-relaxed mb-3 ${animBase} delay-[500ms]`}>
               {lang === "en"
                 ? "I build web and mobile apps on Next.js, Flutter and Supabase, and create original indie games."
-                : "Aku bikin aplikasi web dan mobile pakai Next.js, Flutter dan Supabase, serta merilis game indie orisinal."}
+                : "Saya membangun aplikasi web dan mobile dengan Next.js, Flutter, dan Supabase, serta mengembangkan game indie orisinal."}
             </p>
             <p className={`font-mono text-[11px] text-titanium-400 mb-10 ${animBase} delay-[550ms]`}>
               {lang === "en" ? "Full-stack developer / indie game creator" : "Full-stack developer / kreator game indie"}

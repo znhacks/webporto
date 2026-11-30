@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ChevronDown, ChevronUp, Gamepad2, Terminal, X } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "../context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -104,7 +105,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 px-3 py-1.5 rounded-md bg-[#041209]/80 border border-emerald-500/30 text-emerald-300 hover:text-white hover:border-emerald-400 font-mono text-xs flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-sm">close</span>
+            <X className="w-4 h-4" />
             <span className="hidden sm:inline text-[11px] uppercase tracking-wider">ESC</span>
           </button>
 
@@ -165,16 +166,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="w-full px-4 py-3 min-h-[44px] rounded-lg bg-[#04140b] border border-emerald-500/30 text-emerald-300 hover:text-white hover:border-emerald-400 text-xs flex items-center justify-between transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm">terminal</span>
+                  <Terminal className="w-3.5 h-3.5" />
                   <span>
                     {showEndings
                       ? (lang === "en" ? "Hide Ending Protocols & Walkthrough" : "Sembunyikan Protokol Ending")
                       : (lang === "en" ? "Declassify Ending Protocols (Spoilers)" : "Buka Panduan Protokol Ending (Spoiler)")}
                   </span>
                 </span>
-                <span className="material-symbols-outlined text-sm">
-                  {showEndings ? "expand_less" : "expand_more"}
-                </span>
+                {showEndings ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
               </button>
 
               {showEndings && (
@@ -227,7 +230,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="px-6 py-3 min-h-[44px] rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.4)]"
                 >
-                  <span className="material-symbols-outlined text-base font-bold">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
               )}
@@ -269,7 +272,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 px-3 py-1.5 rounded-md bg-[#160a04]/80 border border-amber-500/30 text-amber-300 hover:text-white hover:border-amber-400 font-mono text-xs flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-sm">close</span>
+            <X className="w-4 h-4" />
             <span className="hidden sm:inline text-[11px] uppercase tracking-wider">ESC</span>
           </button>
 
@@ -349,7 +352,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="px-6 py-3 min-h-[44px] rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(245,158,11,0.4)]"
                 >
-                  <span className="material-symbols-outlined text-base font-bold">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
               )}
@@ -413,7 +416,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 px-3 py-1.5 rounded-md bg-void/80 border border-line-strong text-titanium-200 hover:text-white hover:border-titanium-400 font-mono text-xs flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-sm">close</span>
+            <X className="w-4 h-4" />
             <span className="hidden sm:inline text-[11px] uppercase tracking-wider">ESC</span>
           </button>
 
@@ -463,7 +466,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="px-6 py-3 min-h-[44px] rounded-lg bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(220,38,38,0.4)]"
                 >
-                  <span className="material-symbols-outlined text-base font-bold">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
               )}
@@ -505,7 +508,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 px-3 py-1.5 rounded-md bg-[#041525]/80 border border-cyan-500/30 text-cyan-300 hover:text-white hover:border-cyan-400 font-mono text-xs flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-sm">close</span>
+            <X className="w-4 h-4" />
             <span className="hidden sm:inline text-[11px] uppercase tracking-wider">ESC</span>
           </button>
 
@@ -575,7 +578,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="px-6 py-3 min-h-[44px] rounded-lg bg-cyan-400 hover:bg-cyan-300 text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(6,182,212,0.4)]"
                 >
-                  <span className="material-symbols-outlined text-base font-bold">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
               )}
@@ -617,7 +620,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 px-3 py-1.5 rounded-md bg-[#160c04]/80 border border-amber-500/30 text-amber-300 hover:text-white hover:border-amber-400 font-mono text-xs flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-sm">close</span>
+            <X className="w-4 h-4" />
             <span className="hidden sm:inline text-[11px] uppercase tracking-wider">ESC</span>
           </button>
 
@@ -710,7 +713,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="px-6 py-3 min-h-[44px] rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(245,158,11,0.4)]"
                 >
-                  <span className="material-symbols-outlined text-base font-bold">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
               )}
@@ -752,7 +755,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 px-3 py-1.5 rounded-md bg-[#05170e]/80 border border-emerald-500/30 text-emerald-300 hover:text-white hover:border-emerald-400 font-mono text-xs flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-sm">close</span>
+            <X className="w-4 h-4" />
             <span className="hidden sm:inline text-[11px] uppercase tracking-wider">ESC</span>
           </button>
 
@@ -825,7 +828,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="px-6 py-3 min-h-[44px] rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.4)]"
                 >
-                  <span className="material-symbols-outlined text-base font-bold">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
               )}
@@ -878,7 +881,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               className="p-1.5 text-titanium-400 hover:text-titanium-50 rounded hover:bg-surface-raised transition-colors"
               aria-label="Close modal"
             >
-              <span className="material-symbols-outlined text-xl">close</span>
+              <X className="w-5 h-5" />
             </button>
           </div>
 

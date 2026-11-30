@@ -1,6 +1,18 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Gamepad2,
+  Maximize2,
+  Trophy,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
@@ -325,7 +337,7 @@ export default function ChampionHallPage() {
             onClick={handleReturnHome}
             className="absolute top-5 sm:top-6 left-5 sm:left-6 z-20 flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
             <span>{lang === "en" ? "Portfolio" : "Portofolio"}</span>
           </button>
 
@@ -340,9 +352,7 @@ export default function ChampionHallPage() {
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center border border-amber-500/25 bg-[#0d0c09] transition-colors duration-300 group-hover:border-amber-400/50"
                 style={{ boxShadow: "0 0 28px rgba(245,158,11,0.10)" }}
               >
-                <span className="material-symbols-outlined text-3xl sm:text-4xl text-amber-400 group-hover:text-amber-300 transition-colors duration-300">
-                  emoji_events
-                </span>
+                <Trophy className="w-8 h-8 sm:w-9 sm:h-9 text-amber-400 group-hover:text-amber-300 transition-colors duration-300" />
               </div>
             </div>
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-amber-400/90 font-medium mb-2 sm:mb-3">
@@ -358,7 +368,7 @@ export default function ChampionHallPage() {
             </p>
             <div className="flex items-center gap-2 px-5 py-2.5 bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-widest rounded group-hover:bg-amber-300 transition-colors duration-200">
               <span>{lang === "en" ? "Enter" : "Masuk"}</span>
-              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </div>
             <p className="mt-3 sm:mt-4 font-mono text-[10px] sm:text-[11px] text-zinc-400">
               {lang === "en" ? "Press Space or Enter" : "Tekan Space atau Enter"}
@@ -382,7 +392,7 @@ export default function ChampionHallPage() {
             onClick={handleReturnHome}
             className="flex items-center gap-2 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{lang === "en" ? "Return to Portfolio" : "Kembali ke Portofolio"}</span>
             <span className="sm:hidden">{lang === "en" ? "Back" : "Kembali"}</span>
             <kbd className="hidden md:inline-block font-mono text-[10px] text-zinc-400 border border-zinc-700 bg-white/[0.04] px-1.5 py-0.5 rounded ml-1">ESC</kbd>
@@ -591,7 +601,7 @@ export default function ChampionHallPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] font-mono text-xs font-bold uppercase tracking-widest text-black bg-amber-400 hover:bg-amber-300 transition-colors rounded cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-base">sports_esports</span>
+                  <Gamepad2 className="w-4 h-4" />
                   {lang === "en" ? "Play on Itch.io" : "Mainkan di Itch.io"}
                 </a>
 
@@ -601,7 +611,7 @@ export default function ChampionHallPage() {
                     onClick={() => setSelectedCertificate({ game: activeGame, certIndex: activeCertIndex })}
                     className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-zinc-100 border border-white/[0.1] hover:border-white/20 rounded transition-colors cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-base">workspace_premium</span>
+                    <Award className="w-4 h-4" />
                     {activeCertificates.length > 1
                       ? `${lang === "en" ? "Certificates" : "Sertifikat"} (${activeCertificates.length})`
                       : lang === "en" ? "Certificate" : "Sertifikat"}
@@ -614,7 +624,7 @@ export default function ChampionHallPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] font-mono text-xs uppercase tracking-wider text-zinc-300 hover:text-white border border-white/[0.12] hover:border-white/30 rounded transition-colors cursor-pointer"
                 >
                   {lang === "en" ? "Full Details" : "Detail Lengkap"}
-                  <span className="material-symbols-outlined text-sm">open_in_full</span>
+                  <Maximize2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -627,7 +637,7 @@ export default function ChampionHallPage() {
             onClick={() => setActiveIndex((prev) => (prev - 1 + EXHIBITS.length) % EXHIBITS.length)}
             className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
             {lang === "en" ? "Previous" : "Sebelumnya"}
           </button>
           <span className="text-zinc-300 font-semibold">{activeIndex + 1} / {EXHIBITS.length}</span>
@@ -637,7 +647,7 @@ export default function ChampionHallPage() {
             className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
           >
             {lang === "en" ? "Next" : "Selanjutnya"}
-            <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </main>
@@ -673,7 +683,7 @@ export default function ChampionHallPage() {
             >
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-amber-400 text-lg">workspace_premium</span>
+                  <Award className="w-4 h-4 text-amber-400" />
                   <div>
                     <p className="text-xs font-semibold text-zinc-100">
                       {lang === "en" ? currentModalCert.titleEn : currentModalCert.title}
@@ -702,7 +712,7 @@ export default function ChampionHallPage() {
                   className="p-1.5 rounded text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
                   aria-label="Close"
                 >
-                  <span className="material-symbols-outlined text-lg">close</span>
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
@@ -728,7 +738,7 @@ export default function ChampionHallPage() {
                       className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black/90 text-zinc-400 hover:text-white border border-white/10 flex items-center justify-center transition-all cursor-pointer"
                       aria-label={lang === "en" ? "Previous certificate" : "Sertifikat sebelumnya"}
                     >
-                      <span className="material-symbols-outlined text-lg">chevron_left</span>
+                      <ChevronLeft className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
@@ -741,7 +751,7 @@ export default function ChampionHallPage() {
                       className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black/90 text-zinc-400 hover:text-white border border-white/10 flex items-center justify-center transition-all cursor-pointer"
                       aria-label={lang === "en" ? "Next certificate" : "Sertifikat selanjutnya"}
                     >
-                      <span className="material-symbols-outlined text-lg">chevron_right</span>
+                      <ChevronRight className="w-4 h-4" />
                     </button>
                   </>
                 )}
@@ -757,7 +767,7 @@ export default function ChampionHallPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] text-zinc-300 hover:text-white border border-white/[0.12] hover:border-white/30 rounded transition-colors"
                 >
-                  <span className="material-symbols-outlined text-sm">open_in_new</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                   {lang === "en" ? "Full res" : "Resolusi penuh"}
                 </a>
               </div>

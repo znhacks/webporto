@@ -14,10 +14,10 @@
   --color-holo: #c084fc;
   --color-holo-dim: rgba(192, 132, 252, 0.16);
 
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-syne: 'Plus Jakarta Sans', sans-serif;
-  --font-geist: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Geist Mono', monospace;
+  --font-display: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-syne: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-geist: var(--font-geist-sans), 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono', monospace;
 }
 
 html {

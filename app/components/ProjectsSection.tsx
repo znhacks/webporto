@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Gamepad2 } from "lucide-react";
 import Image from "next/image";
 import ProjectModal, { ProjectData } from "./ProjectModal";
 import { useLanguage } from "../context/LanguageContext";
@@ -12,10 +13,12 @@ export const PROJECTS_LIST: (ProjectData & {
   descriptionEn: string;
   overviewEn: string;
   featuresEn: string[];
+  featured?: boolean;
 })[] = [
     {
       id: "lembur",
       title: "Lembur",
+      featured: true,
       titleEn: "Lembur",
       subtitle:
         "Game simulasi horor kesunyian studio larut malam. Bertahan dari deadline fajar sambil mengawasi siluet misterius di jendela studio.",
@@ -65,6 +68,7 @@ export const PROJECTS_LIST: (ProjectData & {
     {
       id: "bocah-fishing",
       title: "Bocah Fishing",
+      featured: true,
       titleEn: "Bocah Fishing",
       subtitle:
         "Game simulasi memancing santai di danau malam hari dengan mekanik unik 'Everything is Bait!'. Pancing berbagai spesies ikan dan monster danau legendaris.",
@@ -345,6 +349,7 @@ export const PROJECTS_LIST: (ProjectData & {
     {
       id: "jm-panel",
       title: "JM-Panel",
+      featured: true,
       titleEn: "JM-Panel",
       subtitle:
         "Platform web admin & dashboard multi-tenant yang terintegrasi dengan Supabase Backend, manajemen organisasi, dan cloud storage.",
@@ -395,6 +400,7 @@ export const PROJECTS_LIST: (ProjectData & {
     {
       id: "jurnal-mengajar",
       title: "Jurnal Mengajar",
+      featured: true,
       titleEn: "Jurnal Mengajar",
       subtitle:
         "Aplikasi mobile berbasis Flutter & Supabase untuk mencatat jurnal mengajar guru, jadwal kelas, dan absensi siswa secara otomatis.",
@@ -501,7 +507,13 @@ function GameCatalogCard({
   onOpen: (p: ProjectData) => void;
 }) {
   return (
-    <article className="group relative flex flex-col rounded-xl overflow-hidden border border-line bg-surface hover:border-line-strong transition-all duration-300">
+    <article
+      className={`group relative flex flex-col rounded-xl overflow-hidden border bg-surface transition-all duration-300 ${
+        project.featured
+          ? "border-holo/35 hover:border-holo/65 shadow-[0_0_24px_rgba(192,132,252,0.08)]"
+          : "border-line hover:border-line-strong"
+      }`}
+    >
       {/* Cover Artwork Thumbnail */}
       <button
         type="button"
@@ -517,6 +529,11 @@ function GameCatalogCard({
           className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent opacity-60" />
+        {project.featured && (
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-void/85 backdrop-blur-md border border-holo/40 text-holo font-mono text-[10px] font-bold uppercase tracking-wider">
+            {lang === "en" ? "Featured" : "Unggulan"}
+          </span>
+        )}
       </button>
 
       {/* Concise Catalog Content: Judul, Short Desc, Play Now */}
@@ -547,7 +564,7 @@ function GameCatalogCard({
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] w-full rounded-lg bg-white/[0.05] hover:bg-white text-titanium-100 hover:text-black border border-white/10 hover:border-white font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-holo"
           >
-            <span className="material-symbols-outlined text-base">sports_esports</span>
+            <Gamepad2 className="w-4 h-4" />
             <span>{lang === "en" ? "Play Now" : "Mainkan Sekarang"}</span>
           </a>
         </div>
@@ -642,8 +659,15 @@ export default function ProjectsSection() {
                       <Image src={project.imageBg} alt="" fill sizes="96px" className="object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
                     </span>
                     <span>
-                      <span className="block font-display text-lg font-bold text-titanium-50 uppercase tracking-tight group-hover:text-holo transition-colors">
-                        {lang === "en" ? project.titleEn : project.title}
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-display text-lg font-bold text-titanium-50 uppercase tracking-tight group-hover:text-holo transition-colors">
+                          {lang === "en" ? project.titleEn : project.title}
+                        </span>
+                        {project.featured && (
+                          <span className="px-2 py-0.5 rounded bg-holo-dim border border-holo/35 text-holo font-mono text-[10px] font-bold uppercase tracking-wider">
+                            {lang === "en" ? "Featured" : "Unggulan"}
+                          </span>
+                        )}
                       </span>
                       <span className="block text-xs text-titanium-400 font-light mt-1 line-clamp-2 md:line-clamp-1">
                         {lang === "en" ? project.descriptionEn : project.description}

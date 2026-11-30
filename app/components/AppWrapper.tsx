@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Toaster } from "sonner";
 import BackgroundMusic from "./BackgroundMusic";
+import CommandPalette from "./CommandPalette";
+import SmoothScroll from "./SmoothScroll";
 import { EntranceProvider } from "../context/EntranceContext";
 import { LanguageProvider } from "../context/LanguageContext";
 import { MusicProvider } from "../context/MusicContext";
@@ -79,6 +82,21 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
             </div>
           </div>
 
+          <SmoothScroll />
+          <CommandPalette />
+          <Toaster
+            theme="dark"
+            position="bottom-left"
+            toastOptions={{
+              style: {
+                background: "#0c0d10",
+                border: "1px solid rgba(214, 222, 235, 0.14)",
+                color: "#eef1f5",
+                fontFamily: "var(--font-mono)",
+                fontSize: "12px",
+              },
+            }}
+          />
           <BackgroundMusic playOnEnter={isAnimatingOut} />
         </div>
       </TransitionProvider>
