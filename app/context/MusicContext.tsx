@@ -144,7 +144,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
   const isPlayingRef = useRef<boolean>(false);
 
-  // Dedicated explicit starter for Champion Hall audio (called on user click)
+  // Dedicated explicit starter for Champ audio (called on user click)
   const playChampionMusic = useCallback(() => {
     if (typeof window === "undefined") return;
     const reg = getAudioRegistry();
@@ -170,7 +170,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Dedicated immediate stopper for Champion Hall audio
+  // Dedicated immediate stopper for Champ audio
   const stopChampionMusic = useCallback(() => {
     if (typeof window === "undefined") return;
     const reg = getAudioRegistry();
@@ -216,7 +216,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       const reg = getAudioRegistry();
 
       if (!isNowChampion) {
-        // Leaving champion hall via browser history
+        // Leaving Champ via browser history
         safeStop(reg.championAudio, reg.championPromise);
         reg.championPromise = null;
         setTrackState("default");
@@ -224,7 +224,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
           reg.defaultPromise = safePlay(reg.defaultAudio, 0.4);
         }
       } else {
-        // Entering champion hall via browser history
+        // Entering Champ via browser history
         safeStop(reg.defaultAudio, reg.defaultPromise);
         reg.defaultPromise = null;
         setTrackState("champion");

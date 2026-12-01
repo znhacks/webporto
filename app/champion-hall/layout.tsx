@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Champion Hall | Sabitplay Studio",
+  title: "Champ | Sabitplay Studio",
   description:
     "Exclusive gallery of award-winning game jam championships by Sabitplay Studio: Bocah Fishing, Still Her?, and Keepie Uppie.",
 };

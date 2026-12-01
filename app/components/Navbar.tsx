@@ -16,7 +16,7 @@ export default function Navbar() {
     e.preventDefault();
     navigateWithTransition(
       "/champion-hall",
-      lang === "en" ? "ENTERING CHAMPION HALL" : "MEMASUKI RUANG JUARA"
+      lang === "en" ? "ENTERING Champ" : "MEMASUKI RUANG JUARA"
     );
   };
 
@@ -49,7 +49,7 @@ export default function Navbar() {
             className="text-amber-400 hover:text-amber-300 transition-colors uppercase tracking-wider flex items-center gap-1.5 font-bold px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 cursor-pointer shadow-[0_0_12px_rgba(245,158,11,0.2)]"
           >
             <Trophy className="w-3.5 h-3.5" />
-            <span>{lang === "en" ? "Champion Hall" : "Ruang Juara"}</span>
+            <span>{lang === "en" ? "Champ" : "Ruang Juara"}</span>
           </button>
           <a
             href="/#projects"
@@ -135,7 +135,7 @@ export default function Navbar() {
             className="text-sm font-mono text-amber-400 hover:text-amber-300 py-2.5 flex items-center gap-2 uppercase tracking-wider font-bold cursor-pointer text-left"
           >
             <Trophy className="w-4 h-4" />
-            <span>{lang === "en" ? "Champion Hall" : "Ruang Juara"}</span>
+            <span>{lang === "en" ? "Champ" : "Ruang Juara"}</span>
           </button>
           <a
             href="#projects"

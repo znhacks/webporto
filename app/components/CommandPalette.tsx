@@ -150,7 +150,7 @@ export default function CommandPalette() {
               >
                 <Trophy className="w-4 h-4 text-amber-400" />
                 <span>
-                  {lang === "en" ? "Champion Hall" : "Ruang Juara"}
+                  {lang === "en" ? "Champ" : "Ruang Juara"}
                 </span>
               </CommandItem>
             </Command.Group>
@@ -192,8 +192,8 @@ export default function CommandPalette() {
                       ? "Pause Background Music"
                       : "Jeda Musik Latar"
                     : lang === "en"
-                    ? "Play Background Music"
-                    : "Putar Musik Latar"}
+                      ? "Play Background Music"
+                      : "Putar Musik Latar"}
                 </span>
               </CommandItem>
               <CommandItem

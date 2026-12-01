@@ -18,7 +18,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
   const navigateWithTransition = useCallback(
     (url: string, customMessage?: string, soundAction?: () => void) => {
-      setMessage(customMessage || "ENTERING CHAMPION HALL");
+      setMessage(customMessage || "ENTERING Champ");
       setIsTransitioning(true);
 
       if (soundAction) {

@@ -345,7 +345,7 @@ export default function ChampionHallPage() {
             type="button"
             onClick={handleEnterVault}
             className="group relative z-10 flex flex-col items-center text-center max-w-md px-4 cursor-pointer my-auto"
-            aria-label={lang === "en" ? "Enter the Champion Hall" : "Masuki Ruang Juara"}
+            aria-label={lang === "en" ? "Enter the Champ" : "Masuki Ruang Juara"}
           >
             <div className="relative mb-5 sm:mb-8">
               <div
@@ -359,7 +359,7 @@ export default function ChampionHallPage() {
               {lang === "en" ? "Achievement Archive" : "Arsip Penghargaan"}
             </p>
             <h2 className="font-syne text-2xl sm:text-4xl font-bold text-white mb-2 tracking-tight">
-              {lang === "en" ? "Champion Hall" : "Ruang Juara"}
+              {lang === "en" ? "Champ" : "Ruang Juara"}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6 sm:mb-8 max-w-sm">
               {lang === "en"
