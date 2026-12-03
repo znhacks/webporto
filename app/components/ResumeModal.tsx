@@ -104,10 +104,10 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </a>
                 <span className="text-white/30">•</span>
                 <a
-                  href="mailto:hydrogz7@gmail.com"
+                  href="mailto:ordikurniawan.devs@gmail.com"
                   className="text-titanium-400 hover:text-white underline underline-offset-2 decoration-titanium-500 hover:decoration-white transition-colors"
                 >
-                  hydrogz7@gmail.com
+                  ordikurniawan.devs@gmail.com
                 </a>
               </p>
             </div>

@@ -29,7 +29,7 @@ export default function ContactSection() {
     const subject = encodeURIComponent(`Pesan Portofolio dari ${formState.name}`);
     const body = encodeURIComponent(`Nama: ${formState.name}\nEmail: ${formState.email}\n\nPesan:\n${formState.message}`);
 
-    window.location.href = `mailto:hydrogz7@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:ordikurniawan.devs@gmail.com?subject=${subject}&body=${body}`;
 
     setSubmitted(true);
     setFormState({ name: "", email: "", message: "" });
@@ -124,17 +124,17 @@ export default function ContactSection() {
                       Direct Email
                     </span>
                     <a
-                      href="mailto:hydrogz7@gmail.com"
+                      href="mailto:ordikurniawan.devs@gmail.com"
                       className="text-white hover:text-zinc-300 transition-colors font-bold truncate block"
                     >
-                      hydrogz7@gmail.com
+                      ordikurniawan.devs@gmail.com
                     </a>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={async () => {
-                    await navigator.clipboard.writeText("hydrogz7@gmail.com");
+                    await navigator.clipboard.writeText("ordikurniawan.devs@gmail.com");
                     toast.success(
                       lang === "en" ? "Email copied" : "Email disalin"
                     );

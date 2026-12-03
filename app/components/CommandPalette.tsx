@@ -69,11 +69,11 @@ export default function CommandPalette() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("hydrogz7@gmail.com");
+      await navigator.clipboard.writeText("ordikurniawan.devs@gmail.com");
       toast.success(
         lang === "en"
-          ? "Email copied: hydrogz7@gmail.com"
-          : "Email disalin: hydrogz7@gmail.com"
+          ? "Email copied: ordikurniawan.devs@gmail.com"
+          : "Email disalin: ordikurniawan.devs@gmail.com"
       );
     } catch {
       toast.error(
@@ -163,8 +163,8 @@ export default function CommandPalette() {
                 <Copy className="w-4 h-4 text-holo" />
                 <span>
                   {lang === "en"
-                    ? "Copy Email (hydrogz7@gmail.com)"
-                    : "Salin Email (hydrogz7@gmail.com)"}
+                    ? "Copy Email (ordikurniawan.devs@gmail.com)"
+                    : "Salin Email (ordikurniawan.devs@gmail.com)"}
                 </span>
               </CommandItem>
               <CommandItem
