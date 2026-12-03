@@ -181,7 +181,7 @@ export const PROJECTS_LIST: (ProjectData & {
       description:
         "Pertahankan gerbang kastel terakhir! Uji kecepatan refleks di 4 jalur tempur, pantulkan bola api iblis, keluarkan jurus pamungkas Felix & Mella, dan selamatkan warga sipil.",
       descriptionEn:
-        "Hold the kingdom's last gate! Test reflex speed across 4 combat lanes, deflect demon fireballs, unleash ultimates from Felix & Mella, and shepherd civilians to safety.",
+        "Hold the kingdom's last gate! Test reflex speed across 4 combat lanes, deflect demon fireballs, trigger ultimates from Felix & Mella, and shepherd civilians to safety.",
       fullDetails: {
         overview:
           "Last Gate adalah game aksi refleks pertahanan kastel yang dikembangkan oleh Sabitplay Studio untuk Slapjam AI Game Jam. Berdiri menjaga gerbang terakhir kerajaan, pemain harus menangkis iblis melee, memantulkan bola api musuh untuk memicu ledakan berantai, serta memandu warga sipil ber-aura hijau melarikan diri dengan selamat.",
@@ -514,7 +514,6 @@ function GameCatalogCard({
           : "border-line hover:border-line-strong"
       }`}
     >
-      {/* Cover Artwork Thumbnail */}
       <button
         type="button"
         onClick={() => onOpen(project)}
@@ -536,10 +535,8 @@ function GameCatalogCard({
         )}
       </button>
 
-      {/* Concise Catalog Content: Judul, Short Desc, Play Now */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
         <div>
-          {/* Judul */}
           <h3 className="font-display text-xl sm:text-2xl font-bold text-titanium-50 uppercase tracking-tight mb-2.5">
             <button
               type="button"
@@ -550,13 +547,11 @@ function GameCatalogCard({
             </button>
           </h3>
 
-          {/* Short Desc */}
           <p className="text-xs sm:text-sm text-titanium-400 font-light leading-relaxed line-clamp-3 mb-6">
             {lang === "en" ? project.descriptionEn : project.description}
           </p>
         </div>
 
-        {/* Play Now CTA (Direct Link) */}
         <div className="pt-4 border-t border-line/60">
           <a
             href={project.itchUrl}
@@ -596,7 +591,7 @@ export default function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
           <div>
             <p className="font-mono text-[11px] text-titanium-400 mb-4">
-              01 <span className="text-titanium-500">/</span> {lang === "en" ? "Selected work" : "Karya pilihan"}
+              {lang === "en" ? "Selected work" : "Karya pilihan"}
             </p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-titanium-50 tracking-tight uppercase leading-[0.95]">
               {lang === "en" ? "Sabitplay" : "Sabitplay"}

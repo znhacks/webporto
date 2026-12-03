@@ -15,13 +15,6 @@ export default function AboutSection() {
       <div className="max-w-[1340px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 uppercase tracking-widest">
-              <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-              <span>{lang === "en" ? "Profile / 02" : "Profil / 02"}</span>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-300 font-semibold">{lang === "en" ? "Background" : "Latar Belakang"}</span>
-            </div>
-
             <h2 className="font-display text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
               {lang === "en"
                 ? "Full-Stack Developer & Studio Founder"
@@ -89,7 +82,6 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Profile Photo */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative group max-w-sm w-full">
               <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0c0c10] shadow-2xl">
@@ -105,7 +97,6 @@ export default function AboutSection() {
 
                 <div className="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-void/90 border border-line-strong flex items-center justify-between text-xs font-mono text-zinc-300">
                   <span className="text-white font-medium">Ordi Kurniawan (Jordy)</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-holo ml-2 shrink-0" />
                 </div>
               </div>
             </div>

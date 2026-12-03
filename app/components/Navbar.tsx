@@ -23,7 +23,6 @@ export default function Navbar() {
   return (
     <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 max-w-[1340px] mx-auto pointer-events-none">
       <nav className="pointer-events-auto rounded-xl px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between bg-[#0e0e12]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
-        {/* Brand */}
         <a href="/" className="flex items-center gap-3 group">
           <div className="relative w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 p-1 flex items-center justify-center group-hover:border-line-strong transition-colors">
             <Image
@@ -41,7 +40,6 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Nav Links */}
         <div className="hidden md:flex items-center gap-7 text-xs font-mono">
           <button
             type="button"
@@ -71,7 +69,6 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Actions */}
         <div className="hidden md:flex items-center gap-2.5">
           <button
             type="button"
@@ -105,7 +102,6 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile controls */}
         <div className="md:hidden flex items-center gap-2">
           <button
             onClick={toggleLang}
@@ -123,7 +119,6 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="pointer-events-auto md:hidden mt-2 bg-surface rounded-xl border border-line-strong p-5 flex flex-col gap-2 shadow-2xl">
           <button

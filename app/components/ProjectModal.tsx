@@ -339,7 +339,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <p className="text-xs sm:text-sm text-zinc-300 mb-8 leading-relaxed max-w-lg font-light">
               {lang === "en"
-                ? "Hold the kingdom's last gate! Test reflex speed across 4 combat lanes, deflect demon fireballs, unleash ultimates from Felix & Mella, and shepherd civilians to safety."
+                ? "Hold the kingdom's last gate! Test reflex speed across 4 combat lanes, deflect demon fireballs, trigger ultimates from Felix & Mella, and shepherd civilians to safety."
                 : "Pertahankan gerbang kastel terakhir! Uji kecepatan refleks di 4 jalur tempur, pantulkan bola api iblis, keluarkan jurus pamungkas Felix & Mella, dan selamatkan warga sipil."}
             </p>
 

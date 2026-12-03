@@ -11,7 +11,6 @@ export default function Footer() {
   return (
     <footer className="relative bg-[#08080a] border-t border-white/[0.08] py-12 px-6 md:px-10 text-zinc-400">
       <div className="max-w-[1340px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Brand with PNG Logo */}
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-[#0c0c10] border border-white/10 p-1 flex items-center justify-center shadow">
             <Image
@@ -32,7 +31,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Links & Back to Top */}
         <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs">
           <a
             href="https://github.com/znhacks"

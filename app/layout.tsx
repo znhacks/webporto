@@ -25,11 +25,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ordikurniawan.is-a.dev"),
-  title: "Ordi Kurniawan — Full-Stack & Game Engineer",
+  title: "Ordi Kurniawan - Full-Stack & Game Engineer",
   description:
     "Portfolio of Ordi Kurniawan (Jordy): Full-Stack Developer specializing in Flutter mobile apps, Next.js web applications, Supabase cloud backends, and indie game development.",
   openGraph: {
-    title: "Ordi Kurniawan — Full-Stack & Game Engineer",
+    title: "Ordi Kurniawan - Full-Stack & Game Engineer",
     description:
       "Portfolio of Ordi Kurniawan (Jordy): Full-Stack Developer specializing in Flutter, Next.js, Supabase, and indie game development.",
     url: "https://ordikurniawan.is-a.dev",

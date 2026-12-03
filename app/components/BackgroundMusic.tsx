@@ -35,8 +35,8 @@ export default function BackgroundMusic({ playOnEnter }: { playOnEnter: boolean 
           className={`w-2 h-2 rounded-full ${
             isPlaying
               ? track === "champion"
-                ? "bg-amber-400 animate-pulse"
-                : "bg-holo animate-pulse"
+                ? "bg-amber-400"
+                : "bg-holo"
               : "bg-zinc-600"
           }`}
         />

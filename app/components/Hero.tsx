@@ -46,25 +46,6 @@ function TypewriterText({ text, delay = 0, speed = 35, isEntering = false }: { t
   );
 }
 
-function LocalClock() {
-  const [time, setTime] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      timeZone: "Asia/Jakarta",
-    });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return <span className="tabular-nums text-titanium-200">{time ?? "--:--:--"}</span>;
-}
-
 export default function Hero() {
   const { lang } = useLanguage();
   const { isEntering } = useEntrance();
@@ -73,7 +54,7 @@ export default function Hero() {
     }`;
 
   return (
-    <section className="relative min-h-[92vh] flex flex-col justify-center pt-32 pb-24 overflow-hidden">
+    <section className="relative min-h-[92dvh] flex flex-col justify-center pt-24 pb-20 overflow-hidden">
       <div aria-hidden className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center">
           {/* Artwork treated as a projection: scanlines and reticle are clipped to the image box. */}
@@ -99,9 +80,7 @@ export default function Hero() {
             <p className={`flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-titanium-400 mb-10 ${animBase} delay-[200ms]`}>
               <span className="text-titanium-50">SabitPlay Studio</span>
               <span className="h-px w-6 bg-line-strong" />
-              <span>Indonesia, UTC+7</span>
-              <span className="h-px w-6 bg-line-strong" />
-              <LocalClock />
+              <span>Indonesia</span>
             </p>
 
             <h1 className={`font-display text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-black tracking-tighter text-titanium-50 leading-[0.9] mb-8 uppercase ${animBase} delay-[400ms]`}>

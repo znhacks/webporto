@@ -43,13 +43,6 @@ export default function ContactSection() {
       <div className="max-w-[1340px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 uppercase tracking-widest">
-              <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-              <span>{lang === "en" ? "Dispatch / 03" : "Kirim / 03"}</span>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-300 font-semibold">{lang === "en" ? "Collaboration" : "Kolaborasi"}</span>
-            </div>
-
             <h2 className="font-display text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
               {lang === "en"
                 ? "Start a Conversation"
@@ -192,7 +185,7 @@ export default function ContactSection() {
                         placeholder={
                           lang === "en" ? "Name or Company" : "Nama atau Instansi"
                         }
-                        className="w-full px-4 py-3 bg-[#08080a] border border-white/[0.08] rounded-lg text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
+                        className="w-full px-4 py-3 bg-[#08080a] border border-white/[0.08] rounded-lg text-sm text-white placeholder-zinc-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-holo focus-visible:border-holo/60 transition-colors"
                       />
                     </div>
 
@@ -208,7 +201,7 @@ export default function ContactSection() {
                           setFormState({ ...formState, email: e.target.value })
                         }
                         placeholder="you@domain.com"
-                        className="w-full px-4 py-3 bg-[#08080a] border border-white/[0.08] rounded-lg text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
+                        className="w-full px-4 py-3 bg-[#08080a] border border-white/[0.08] rounded-lg text-sm text-white placeholder-zinc-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-holo focus-visible:border-holo/60 transition-colors"
                       />
                     </div>
                   </div>
@@ -229,7 +222,7 @@ export default function ContactSection() {
                           ? "Project specifications, timelines, or collaboration details..."
                           : "Spesifikasi proyek, tenggat waktu, atau rencana kolaborasi..."
                       }
-                      className="w-full px-4 py-3 bg-[#08080a] border border-white/[0.08] rounded-lg text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/30 transition-colors resize-none"
+                      className="w-full px-4 py-3 bg-[#08080a] border border-white/[0.08] rounded-lg text-sm text-white placeholder-zinc-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-holo focus-visible:border-holo/60 transition-colors resize-none"
                     />
                   </div>
 

@@ -69,6 +69,12 @@ body {
   to { background-position: 0 64px; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .scanlines {
+    animation: none;
+  }
+}
+
 /* Holographic card layers. --mx / --my are set by Holographic3D (0..100%). */
 .holo-glare,
 .holo-foil,
